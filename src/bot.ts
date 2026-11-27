@@ -184,14 +184,17 @@ async function run() {
       (Date.parse(b.createdAt ?? '') || 0) - (Date.parse(a.createdAt ?? '') || 0))
       .filter(market => market.status === 'open' && Date.parse(market.evidenceCutoffAt) > Date.now()
         && /^0x[0-9a-f]{40}$/i.test(market.address) && market.resolutionCriteria && market.dataSources?.length
-        && !seen.has(market.address.toLowerCase()))
-      .slice(0, Math.min(remaining, 5));
+        && !seen.has(market.address.toLowerCase()));
     if (!candidates.length) console.log('No eligible markets.');
     if (candidates.length && !apiKey) throw new Error('Set OPENAI_API_KEY in .env.');
     const checks: Promise<void>[] = [];
+    const inspected = new Set<string>();
+    let submitted = 0;
     for (const market of candidates) {
+      if (submitted >= remaining || inspected.size >= 15) break;
       const address = market.address.toLowerCase();
-      if (seen.has(address)) continue;
+      if (inspected.has(address) || Date.parse(market.evidenceCutoffAt) <= Date.now()) continue;
+      inspected.add(address);
       let record: BotRecord;
       try {
         const researchResult = await research(market);
@@ -210,7 +213,7 @@ async function run() {
         report(error);
         continue;
       }
-      seen.add(address);
+      submitted++;
       state.push(record);
       checks.push((async () => {
         await sleep(75_000);
