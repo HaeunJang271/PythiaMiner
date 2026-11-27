@@ -1,0 +1,7 @@
+.env
+node_modules/
+dist/
+.pythia-miner/
+
+/bot-state.json
+/bot-state.json.*

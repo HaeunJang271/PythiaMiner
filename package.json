@@ -1,0 +1,27 @@
+{
+  "name": "pythia-miner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "bot": "tsx src/bot.ts",
+    "bot:loop": "tsx src/bot.ts --loop",
+    "check": "tsx src/cli.ts check",
+    "accept-terms": "tsx src/cli.ts accept-terms",
+    "markets": "tsx src/cli.ts markets",
+    "submit": "tsx src/cli.ts submit",
+    "receipts": "tsx src/cli.ts receipts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@gensyn-ai/gensyn-delphi-sdk": "^2.4.1",
+    "dotenv": "^17.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.8.0"
+  }
+}
